@@ -1,0 +1,34 @@
+/* Lembar rapor (A4) */
+#print{color:#000;display:none}
+.page{width:210mm;height:296mm;margin:12px auto;background:#fff;padding:14mm 20mm 9mm;display:flex;flex-direction:column;font:9.5pt/1.18 "DejaVu Sans",Verdana,sans-serif;overflow:hidden}
+.identitas{display:grid;grid-template-columns:30mm 1fr 30mm 28mm;gap:1mm 0;padding:0 1mm 3mm;border-bottom:1px solid #000;margin-bottom:4mm}
+.identitas span:nth-child(even)::before{content:": "}
+.isi{flex:1;min-height:0;overflow:hidden}
+.isi>*{margin:0 0 5mm}
+.isi h2{text-align:center;font-weight:bold;font-size:12pt;margin:0 0 3mm}
+.page table{width:100%;border-collapse:collapse;table-layout:fixed}
+.page th,.page td{border:1px solid #000;padding:1mm 1.4mm;vertical-align:middle;overflow-wrap:break-word}
+.page th{background:#f7f9fd;padding:1.8mm 1mm}
+.page td.c{text-align:center}
+.page td{font-size:8.5pt;line-height:1.15}
+.page td.j{text-align:justify;vertical-align:top}
+.page tr.grp td{font-weight:bold}
+.kotak td{height:26mm;vertical-align:top;white-space:pre-wrap}
+.dua{display:grid;grid-template-columns:62mm 1fr;gap:6mm}
+.dua td{height:8mm}
+.dua .kotak td{height:24mm}
+.ttd{display:grid;grid-template-columns:1fr 62mm;row-gap:2mm}
+.ttd .nama{margin-top:18mm;font-weight:bold;text-decoration:underline}
+.ttd .ks{grid-column:1/-1;text-align:center;margin-top:3mm}
+.kaki{display:flex;justify-content:space-between;border-top:1px solid #000;padding-top:3mm;font:italic bold 7.5pt "Courier New",monospace}
+
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  html,body{background:#fff!important}
+  #root,[data-sonner-toaster]{display:none!important}
+  #print{display:block}
+  .page{margin:0;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page:last-child{break-after:auto}
+}
+@media screen{#print.ukur{display:block;position:absolute;left:-10000px;top:0;visibility:hidden}}
