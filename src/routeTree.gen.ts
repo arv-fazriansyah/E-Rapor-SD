@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AkunRouteImport } from './routes/akun'
+import { Route as CetakRouteImport } from './routes/cetak'
 import { Route as EkskulRouteImport } from './routes/ekskul'
 import { Route as KelasRouteImport } from './routes/kelas'
 import { Route as LogRouteImport } from './routes/log'
@@ -27,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const AkunRoute = AkunRouteImport.update({
   id: '/akun',
   path: '/akun',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CetakRoute = CetakRouteImport.update({
+  id: '/cetak',
+  path: '/cetak',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EkskulRoute = EkskulRouteImport.update({
@@ -68,6 +74,7 @@ const SekolahRoute = SekolahRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/akun': typeof AkunRoute
+  '/cetak': typeof CetakRoute
   '/ekskul': typeof EkskulRoute
   '/kelas': typeof KelasRoute
   '/log': typeof LogRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/akun': typeof AkunRoute
+  '/cetak': typeof CetakRoute
   '/ekskul': typeof EkskulRoute
   '/kelas': typeof KelasRoute
   '/log': typeof LogRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/akun': typeof AkunRoute
+  '/cetak': typeof CetakRoute
   '/ekskul': typeof EkskulRoute
   '/kelas': typeof KelasRoute
   '/log': typeof LogRoute
@@ -104,6 +113,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/akun'
+    | '/cetak'
     | '/ekskul'
     | '/kelas'
     | '/log'
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/akun'
+    | '/cetak'
     | '/ekskul'
     | '/kelas'
     | '/log'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/akun'
+    | '/cetak'
     | '/ekskul'
     | '/kelas'
     | '/log'
@@ -138,6 +150,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AkunRoute: typeof AkunRoute
+  CetakRoute: typeof CetakRoute
   EkskulRoute: typeof EkskulRoute
   KelasRoute: typeof KelasRoute
   LogRoute: typeof LogRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/akun'
       fullPath: '/akun'
       preLoaderRoute: typeof AkunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cetak': {
+      id: '/cetak'
+      path: '/cetak'
+      fullPath: '/cetak'
+      preLoaderRoute: typeof CetakRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ekskul': {
@@ -218,6 +238,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AkunRoute: AkunRoute,
+  CetakRoute: CetakRoute,
   EkskulRoute: EkskulRoute,
   KelasRoute: KelasRoute,
   LogRoute: LogRoute,
