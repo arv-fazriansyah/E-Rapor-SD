@@ -25,7 +25,7 @@ export const Route = createRootRoute({
   component: () => (
     <>
       <Root />
-      <Toaster duration={3000} />
+      <Toaster duration={3000} position='top-center' />
     </>
   ),
 })
