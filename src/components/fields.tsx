@@ -29,11 +29,20 @@ export function Pick({ value, onChange, options, placeholder, className, name }:
   )
 }
 
-export function Field({ label, className, ...props }: React.ComponentProps<typeof Input> & { label: string }) {
+export function Field({
+  label,
+  className,
+  disabled,
+  suffix,
+  ...props
+}: React.ComponentProps<typeof Input> & { label: string; disabled?: boolean; suffix?: React.ReactNode }) {
   return (
     <Label className={`grid gap-2 ${className ?? ''}`}>
       {label}
-      <Input {...props} />
+      <div className='relative flex items-center'>
+        <Input {...props} disabled={disabled} className={disabled ? 'bg-muted' : ''} />
+        {suffix && <span className='absolute right-3 pointer-events-none'>{suffix}</span>}
+      </div>
     </Label>
   )
 }

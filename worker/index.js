@@ -175,6 +175,8 @@ async function admin(db, resource, method, id, rawId, body) {
       db
         .prepare('UPDATE users SET username = ?, nama = ?, nip = ?, sekolah = ?, hp = ?, aktif_sampai = ?, aktif = ? WHERE id = ?')
         .bind(d.username, d.nama, d.nip, d.sekolah, d.hp, d.aktif_sampai, d.aktif, id),
+      // update settings: sekolah agar sinkron dengan users.sekolah
+      db.prepare("INSERT INTO settings (user_id, key, value) VALUES (?, 'sekolah', ?) ON CONFLICT(user_id, key) DO UPDATE SET value = ?").bind(id, d.sekolah, d.sekolah),
       catat(db, body.password ? 'ubah akun + sandi' : 'ubah akun', d.username),
     ]
     if (body.password) {
